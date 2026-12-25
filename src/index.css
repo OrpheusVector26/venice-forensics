@@ -1,0 +1,18 @@
+:root{--bg:#0a0c0e;--panel:#11151a;--panel2:#161c23;--line:#232b34;--text:#e8e4d8;--muted:#9aa3ad;--amber:#e0a458;--green:#7fc97f;--blue:#7fb3d5;--violet:#b39ddb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-system,system-ui,sans-serif}
+button{cursor:pointer;font:inherit}a{color:var(--amber)}
+.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--amber);text-transform:uppercase}
+.mono,code{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted)}
+.state-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:11px;letter-spacing:.06em}
+.state-pill.green{color:var(--green)}.state-pill.amber{color:var(--amber)}.state-pill.blue{color:var(--blue)}.state-pill.violet{color:var(--violet)}
+.outline-button,.wide-button{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 12px;display:inline-flex;gap:6px;align-items:center}
+.outline-button:hover,.wide-button:hover{border-color:var(--amber);color:var(--amber)}
+.icon-button{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px}
+[class*="-panel"],[class*="-card"]{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+[class*="-grid"]{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+[class*="-head"],[class*="-header"],[class*="-foot"],[class*="-actions"],[class*="-stats"],[class*="-checks"]{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+[class*="-item"],[class*="-line"],[class*="-row"]{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3{font-weight:600;margin:.4em 0}p{color:var(--muted);line-height:1.5}
+.ledger-chain{display:flex;flex-direction:column;gap:4px}.chain-line{width:1px;height:14px;background:var(--line);margin-left:14px}
+.ledger-index{font-family:ui-monospace,monospace;color:var(--amber)}
+main,section{max-width:1280px;margin:0 auto;padding:20px}

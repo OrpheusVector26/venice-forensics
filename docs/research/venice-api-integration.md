@@ -11,5 +11,5 @@ Docs: https://docs.venice.ai — MCP docs search: https://docs.venice.ai/mcp
   human promotion required before any finding.
 - Chat: `POST /chat/completions` (OpenAI-style).
 
-Status: client stub in `src/lib/venice.ts`, disabled unless `VENICE_API_KEY`
+Status: client stub in `server/venice.ts`, disabled unless `VENICE_API_KEY`
 is set server-side. No key is stored in this repository.

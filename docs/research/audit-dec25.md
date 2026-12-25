@@ -29,3 +29,15 @@ browser bundle, no localStorage, no dangerouslySetInnerHTML/eval.
 ## Security check
 No secrets in repo (grep clean; Venice key is env-only, `.env` gitignored).
 No external requests from UI. All adapter candidates disabled by default.
+
+## Incident — Dec 25, 2026 API key exposure (A2)
+A live Venice admin API key was found in an uploaded research file. It was
+withheld from the repo, ledger, and all commits; operator told to rotate it.
+Rotation confirmation: PENDING. History secret scan: grep clean Dec 25.
+
+## Third-node / DeepSeek R3-A addendum
+Accepted: A1 npm audit nowhere (no CI yet), A3 VITE_ inlining check needed,
+A5/A6 gate must be server-side, A15 empty allowlist = deny, A16 response
+filtering, A18 incomparable = deny, canonical hashing pinned (sorted-key
+compact UTF-8 JSON), trusted UTC clock, TOCTOU ledger-head revalidation.
+Artifact A built: server/preflight/gate.ts + 14 tests passing.

@@ -42,3 +42,8 @@ repository/runtime integration, or real-world findings.
 Design and specification stage. Adapter candidates (yente, PyGraphistry, IntelOwl,
 Timesketch, FLOSS, MobSF, Sherlock, RAGFlow, and others) are documented in
 `docs/` as reviewed candidates — none are integrated or executed by this code.
+
+## License
+
+Copyright © 2026 Benjamin Aaron Clore. All rights reserved. No license is granted
+to use, copy, modify, or distribute this software or documentation at this time.

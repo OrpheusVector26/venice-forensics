@@ -1,0 +1,71 @@
+name: CI Security & Build Audit
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: TypeScript strict check
+        run: npx tsc --noEmit
+
+      - name: Production build
+        run: npm run build
+
+      - name: Verify no VENICE_API_KEY or VITE_ leakage in dist/
+        shell: bash
+        run: |
+          if [ -d dist ]; then
+            if grep -rnE "(VENICE_API_KEY|VITE_)" dist/; then
+              echo "::error::Potential secret or VITE_ env string detected in dist/"
+              exit 1
+            fi
+          fi
+          echo "OK: dist/ secret grep clean"
+
+      - name: Verify no browser network/eval primitives in src/
+        shell: bash
+        run: |
+          if [ -d src ]; then
+            if grep -rnE "\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|eval|new Function)\b" src/; then
+              echo "::error::Unexpected network or dynamic eval primitive in src/"
+              exit 1
+            fi
+          fi
+          echo "OK: src/ static grep clean"
+
+      - name: Run dependency vulnerability audit (high/critical)
+        run: npm audit --audit-level=high
+
+      - name: Run preflight gate tests (if configured)
+        shell: bash
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.test ? 0 : 1)"; then
+            npm test
+          elif [ -f server/preflight/gate.test.mjs ]; then
+            npx tsc server/preflight/gate.ts --module commonjs --target es2022 --outDir /tmp/pf && cp /tmp/pf/gate.js /tmp/pf/gate.cjs && node server/preflight/gate.test.mjs
+          else
+            echo "::warning::No test script or server/preflight/gate.test.mjs found"
+          fi

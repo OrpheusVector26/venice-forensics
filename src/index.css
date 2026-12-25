@@ -16,3 +16,25 @@ h1,h2,h3{font-weight:600;margin:.4em 0}p{color:var(--muted);line-height:1.5}
 .ledger-chain{display:flex;flex-direction:column;gap:4px}.chain-line{width:1px;height:14px;background:var(--line);margin-left:14px}
 .ledger-index{font-family:ui-monospace,monospace;color:var(--amber)}
 main,section{max-width:1280px;margin:0 auto;padding:20px}
+
+/* Console layout */
+.app-shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+@media(max-width:820px){.app-shell{grid-template-columns:1fr}}
+.brand,.governance-brand{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.04em}
+.brand-mark{width:34px;height:34px;border:1px solid var(--amber);border-radius:8px;display:grid;place-items:center;color:var(--amber)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}
+.breadcrumbs,.back-link{color:var(--muted);font-size:13px;display:flex;gap:6px;align-items:center}
+.authority-strip{display:flex;gap:14px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--amber);border-radius:10px;padding:12px 16px}
+.authority-fields{display:flex;gap:18px;flex-wrap:wrap}.authority-icon{color:var(--amber)}
+.evidence-table{width:100%;border-collapse:collapse}.evidence-table td,.evidence-table th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.adapter-row,.control-row,.check-item{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.adapter-name{font-weight:600}.adapter-capability,.control-note,.activity-foot{color:var(--muted);font-size:13px}
+.control-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.check-item.done{color:var(--green)}
+.dashed{border:1px dashed var(--line);border-radius:8px;padding:12px}
+.redaction-box{background:#000;color:#000;border:1px solid var(--line);padding:4px 10px;border-radius:4px;user-select:none}
+.timeline-item{display:flex;gap:14px}.timeline-time{font-family:ui-monospace,monospace;color:var(--amber);flex:none}
+.timeline-marker{width:9px;height:9px;border-radius:50%;background:var(--muted);margin-top:6px;flex:none}
+.timeline-marker.green{background:var(--green)}
+.packet-mark,.hold-icon,.apk-icon{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--amber)}
+.governance-footer,.card-foot,.apk-foot{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:12px}

@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   Archive,
   ArrowUpRight,
-  BadgeCheck,
   BarChart3,
   Bell,
   BookOpenCheck,
@@ -16,42 +15,32 @@ import {
   Database,
   FileArchive,
   FileCheck2,
-  FileSearch,
   Fingerprint,
   FolderKanban,
   GitBranch,
   Globe2,
   Hash,
   History,
-  KeyRound,
-  Layers3,
   Link2,
   LockKeyhole,
   Menu,
   MoreHorizontal,
   Network,
-  PanelLeft,
   Plus,
   Radar,
-  RefreshCw,
   Search,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
-  Tag,
   TimerReset,
   UploadCloud,
-  UserRound,
-  UsersRound,
   X,
-  Zap,
-} from "lucide-react";
+  } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useLocation } from "wouter";
 import { toast } from "sonner";
 
 type TabKey = "overview" | "evidence" | "analysis" | "review";
-type NoticeTone = "amber" | "green" | "red" | "blue";
 
 const matters = [
   {

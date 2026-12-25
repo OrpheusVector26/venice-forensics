@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowLeft, ArrowUpRight, Check, FileCheck2, Fingerprint, GitCommitHorizontal, Hash, History, KeyRound, LockKeyhole, Network, ScrollText, ShieldCheck, TimerReset, UserRound, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowUpRight, Check, FileCheck2, Fingerprint, GitCommitHorizontal, Hash, KeyRound, LockKeyhole, Network, ScrollText, ShieldCheck, TimerReset, UserRound } from "lucide-react";
 import { useLocation } from "wouter";
 import { toast } from "sonner";
 

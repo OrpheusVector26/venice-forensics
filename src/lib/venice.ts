@@ -1,4 +1,5 @@
 // Venice AI client stub. Server-side only: the key must never ship to a browser.
+declare const process: { env: Record<string, string | undefined> };
 // Disabled unless VENICE_API_KEY is present in the server environment.
 const BASE = process.env.VENICE_BASE_URL ?? "https://api.venice.ai/api/v1";
 export function veniceEnabled(): boolean { return Boolean(process.env.VENICE_API_KEY); }
